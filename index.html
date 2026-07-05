@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Khởi Nghiệp Sản Phẩm Số Bằng AI - Digital Asset Blueprint</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #d4a373; /* Gold accent */
+            --primary-light: #fefae0;
+            --accent: #e07a5f; /* Rose Terracotta */
+            --dark: #2b2d42; /* Deep Navy Blue */
+            --light: #f8f9fa;
+            --bg-gradient: linear-gradient(135deg, #fdfbf7 0%, #f5eae0 100%);
+            --card-shadow: 0 10px 30px rgba(43, 45, 66, 0.08);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* HEADER */
+        header {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(212, 163, 115, 0.2);
+            padding: 15px 0;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: 24px;
+            color: var(--dark);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .nav-btn {
+            background: var(--accent);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(224, 122, 95, 0.4);
+        }
+
+        /* HERO SECTION */
+        .hero {
+            background: var(--bg-gradient);
+            padding: 80px 0 100px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-badge {
+            background: rgba(224, 122, 95, 0.1);
+            color: var(--accent);
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 20px;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            font-weight: 800;
+            line-height: 1.2;
+            color: var(--dark);
+            max-width: 900px;
+            margin: 0 auto 25px auto;
+        }
+
+        .hero p.subtitle {
+            font-size: 20px;
+            color: #5c5e6e;
+            max-width: 750px;
+            margin: 0 auto 40px auto;
+        }
+
+        .cta-group {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 16px 36px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 18px;
+            transition: var(--transition);
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+            box-shadow: 0 10px 25px rgba(224, 122, 95, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(224, 122, 95, 0.5);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--dark);
+            border: 2px solid var(--dark);
+        }
+
+        .btn-secondary:hover {
+            background: var(--dark);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* CONCEPT SECTION (OLD VS NEW METHOD) */
+        .concept {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            font-weight: 800;
+            margin-bottom: 50px;
+            color: var(--dark);
+        }
+
+        .concept-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .concept-card {
+            background: var(--light);
+            border-radius: 20px;
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .concept-old {
+            border-top: 5px solid #94a3b8;
+            background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+        }
+        .concept-old::before {
+            content: "CŨ";
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            font-size: 100px;
+            font-weight: 900;
+            color: rgba(148, 163, 184, 0.1);
+            z-index: -1;
+        }
+
+        .concept-new {
+            border-top: 5px solid var(--accent);
+            background: linear-gradient(180deg, #fff9f8 0%, #fff0ec 100%);
+            box-shadow: 0 15px 35px rgba(224, 122, 95, 0.15);
+            transform: scale(1.02);
+        }
+        .concept-new::before {
+            content: "MỚI";
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            font-size: 100px;
+            font-weight: 900;
+            color: rgba(224, 122, 95, 0.05);
+            z-index: -1;
+        }
+
+        .concept-card h3 {
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .concept-old h3 { color: #475569; }
+        .concept-new h3 { color: var(--accent); }
+
+        .concept-flow {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .flow-step {
+            background: white;
+            padding: 15px 20px;
+            border-radius: 12px;
+            border: 1px solid rgba(0,0,0,0.05);
+            font-weight: 600;
+            font-size: 16px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+            position: relative;
+        }
+        
+        .concept-new .flow-step {
+            border-left: 4px solid var(--accent);
+        }
+
+        .flow-arrow {
+            color: #94a3b8;
+            font-weight: bold;
+            text-align: center;
+            font-size: 20px;
+        }
+        .concept-new .flow-arrow {
+            color: var(--accent);
+        }
+
+        /* SYLLABUS SECTION */
+        .syllabus {
+            padding: 80px 0;
+            background: var(--light);
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .timeline-item {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: var(--card-shadow);
+            border: 1px solid rgba(212, 163, 115, 0.1);
+        }
+
+        .timeline-badge {
+            background: var(--primary);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 14px;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        .timeline-item h3 {
+            font-size: 22px;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .timeline-item ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .timeline-item li {
+            position: relative;
+            padding-left: 25px;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        .timeline-item li::before {
+            content: "✓";
+            color: var(--accent);
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+
+        /* VALUE STACK SECTION (GIFTS) */
+        .gifts {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .gift-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .gift-card {
+            background: var(--light);
+            border-radius: 20px;
+            padding: 35px;
+            border: 1px solid rgba(0,0,0,0.05);
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .gift-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--card-shadow);
+            border-color: rgba(212, 163, 115, 0.3);
+        }
+
+        .gift-icon {
+            font-size: 40px;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .gift-card h3 {
+            font-size: 20px;
+            font-weight: 800;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        .gift-card p {
+            color: #5c5e6e;
+            font-size: 15px;
+            margin-bottom: 15px;
+        }
+
+        .gift-value {
+            color: var(--accent);
+            font-weight: 800;
+            font-size: 16px;
+            background: rgba(224, 122, 95, 0.08);
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 10px;
+        }
+
+        /* FOUNDING MEMBER INFO */
+        .founding-info {
+            padding: 80px 0;
+            background: white;
+        }
+        .founding-box {
+            background: rgba(212, 163, 115, 0.05);
+            border: 1px solid rgba(212, 163, 115, 0.3);
+            border-radius: 24px;
+            padding: 50px;
+            text-align: left;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .founding-box h3 {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--dark);
+            margin-bottom: 20px;
+        }
+        .founding-box h3 span {
+            color: var(--accent);
+        }
+        .founding-box p {
+            font-size: 16px;
+            color: #4a4b57;
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+        .founding-badge-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        .founding-badge-item {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            border: 1px solid rgba(0,0,0,0.03);
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+        }
+        .founding-badge-num {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--accent);
+            margin-bottom: 5px;
+        }
+        .founding-badge-label {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        /* TWO CHOICES SECTION */
+        .two-choices {
+            padding: 80px 0;
+            background: white;
+            text-align: center;
+        }
+        
+        .two-choices h2 {
+            font-size: 36px;
+            font-weight: 800;
+            color: var(--dark);
+            margin-bottom: 20px;
+        }
+        
+        .two-choices-desc {
+            font-size: 18px;
+            color: #5c5e6e;
+            max-width: 800px;
+            margin: 0 auto 50px auto;
+        }
+        
+        .choices-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .choice-card {
+            background: var(--light);
+            border-radius: 20px;
+            padding: 40px;
+            border: 2px solid transparent;
+            text-align: left;
+            position: relative;
+        }
+        
+        .choice-card.bad-choice {
+            border-color: rgba(0,0,0,0.05);
+        }
+        
+        .choice-card.good-choice {
+            border-color: var(--accent);
+            background: rgba(224, 122, 95, 0.03);
+            box-shadow: 0 10px 30px rgba(224, 122, 95, 0.1);
+        }
+        
+        .choice-num {
+            display: inline-block;
+            background: var(--dark);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        
+        .choice-card.good-choice .choice-num {
+            background: var(--accent);
+        }
+        
+        .choice-card h3 {
+            font-size: 22px;
+            font-weight: 800;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+        
+        .choice-card p {
+            color: #4a4b57;
+            line-height: 1.6;
+        }
+
+        /* PRICING SECTION */
+        .pricing {
+            padding: 80px 0;
+            background: var(--bg-gradient);
+            text-align: center;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+            align-items: stretch;
+        }
+
+        .price-card {
+            background: white;
+            border-radius: 24px;
+            padding: 45px 35px;
+            box-shadow: var(--card-shadow);
+            border: 2px solid transparent;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+            position: relative;
+        }
+
+        .price-card.featured {
+            border-color: var(--accent);
+            transform: scale(1.03);
+            background: linear-gradient(180deg, #ffffff 0%, #fffcfc 100%);
+        }
+
+        .price-card.featured .popular-tag {
+            position: absolute;
+            top: -15px;
+            right: 30px;
+            background: var(--accent);
+            color: white;
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .price-card h3 {
+            font-size: 22px;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .price-card p.desc {
+            font-size: 14px;
+            color: #5c5e6e;
+            margin-bottom: 25px;
+            min-height: 45px;
+        }
+
+        .price-value {
+            margin-bottom: 30px;
+        }
+
+        .price-value .market-price {
+            text-decoration: line-through;
+            color: #94a3b8;
+            font-size: 16px;
+            display: block;
+        }
+
+        .price-value .offer-price {
+            font-size: 40px;
+            font-weight: 800;
+            color: var(--dark);
+        }
+
+        .price-value .offer-price.promo {
+            color: var(--accent);
+        }
+
+        .price-features {
+            list-style: none;
+            margin-bottom: 40px;
+            flex-grow: 1;
+        }
+
+        .price-features li {
+            position: relative;
+            padding-left: 25px;
+            margin-bottom: 12px;
+            font-size: 15px;
+            color: #3b3d4f;
+        }
+
+        .price-features li::before {
+            content: "✦";
+            color: var(--accent);
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+
+        .price-btn {
+            display: block;
+            text-align: center;
+            background: var(--dark);
+            color: white;
+            padding: 14px 0;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .price-card.featured .price-btn {
+            background: var(--accent);
+        }
+
+        .price-btn:hover {
+            transform: translateY(-2px);
+            opacity: 0.9;
+        }
+
+        /* GUARANTEE SECTION */
+        .guarantee {
+            padding: 60px 0;
+            background: white;
+            text-align: center;
+        }
+
+        .guarantee-card {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px;
+            border: 2px dashed rgba(224, 122, 95, 0.4);
+            border-radius: 20px;
+            background: rgba(224, 122, 95, 0.02);
+        }
+
+        .guarantee-icon {
+            font-size: 60px;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .guarantee-card h3 {
+            font-size: 26px;
+            font-weight: 800;
+            color: var(--accent);
+            margin-bottom: 15px;
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--dark);
+            color: #94a3b8;
+            padding: 40px 0;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            font-size: 14px;
+        }
+
+        /* SOCIAL PROOF */
+        .social-proof {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transform: translateY(150%);
+            opacity: 0;
+            transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            z-index: 1000;
+            border-left: 4px solid var(--accent);
+        }
+        .social-proof.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        .sp-icon {
+            background: var(--primary-light);
+            color: var(--accent);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+        .sp-text p {
+            margin: 0;
+            font-size: 14px;
+            color: #5c5e6e;
+        }
+        .sp-text strong {
+            color: var(--dark);
+            font-weight: 600;
+        }
+        .sp-time {
+            font-size: 12px;
+            color: var(--accent);
+        }
+
+        /* COUNTDOWN TIMER */
+        .countdown-banner {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 10px;
+            font-size: 15px;
+            font-weight: 600;
+            position: sticky;
+            top: 0;
+            z-index: 101;
+        }
+        .countdown-banner span {
+            color: var(--accent);
+            font-size: 18px;
+            margin: 0 5px;
+        }
+
+        /* EXIT INTENT POPUP */
+        .exit-modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(43, 45, 66, 0.8);
+            backdrop-filter: blur(5px);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: var(--transition);
+        }
+        .exit-modal-overlay.show {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .exit-modal {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 500px;
+            text-align: center;
+            transform: translateY(-50px);
+            transition: all 0.4s ease;
+            position: relative;
+        }
+        .exit-modal-overlay.show .exit-modal {
+            transform: translateY(0);
+        }
+        .exit-modal h3 {
+            font-size: 28px;
+            color: var(--accent);
+            margin-bottom: 15px;
+            font-weight: 800;
+        }
+        .exit-modal p {
+            margin-bottom: 25px;
+            color: #5c5e6e;
+        }
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #94a3b8;
+        }
+
+        /* PURCHASE FLOW */
+        .purchase-flow {
+            padding: 40px 0;
+            background: white;
+        }
+        .flow-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .flow-step-box {
+            text-align: center;
+            flex: 1;
+            min-width: 200px;
+        }
+        .flow-step-icon {
+            font-size: 30px;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        .flow-step-box h4 {
+            font-size: 16px;
+            color: var(--dark);
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 32px; }
+            .hero p.subtitle { font-size: 16px; }
+            .price-card.featured { transform: none; }
+            .countdown-banner { font-size: 13px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- COUNTDOWN BANNER -->
+    <div class="countdown-banner">
+        🔥 Ưu đãi 490k Thành viên sáng lập sẽ kết thúc sau: <span id="timer">15:00</span> phút
+    </div>
+
+    <!-- HEADER -->
+    <header>
+        <div class="container header-content">
+            <a href="#" class="logo">Mami<span>Mind</span> AI</a>
+            <a href="#register" class="nav-btn">Đăng Ký Học</a>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="container">
+            <span class="hero-badge">Chương trình Thành viên Sáng lập (Beta launch)</span>
+            <h1>Khởi Nghiệp Sản Phẩm Số Bằng AI</h1>
+            <p class="subtitle"><strong>Digital Asset Blueprint: Bản đồ kiến tạo tài sản số mang lại thu nhập thụ động.</strong><br><br> Không cần biết code. Chúng tôi hướng dẫn bạn từ nghiên cứu nỗi đau thị trường, gọi AI Agent tự động lập trình sản phẩm, cài đặt thanh toán tự động, cho đến khi chạy Ads ra đơn hàng đầu tiên!</p>
+            <div class="cta-group">
+                <a href="#register" class="btn btn-primary">Tham Gia Founding Cohort (490k)</a>
+                <a href="#register" class="btn btn-secondary">Đăng Ký Coach 1-1</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONCEPT SECTION -->
+    <section class="concept">
+        <div class="container">
+            <h2 class="section-title">Đảo Ngược Quy Trình - Đảm Bảo Tỷ Lệ Chiến Thắng 100%</h2>
+            <div class="concept-grid">
+                <div class="concept-card concept-old">
+                    <h3>❌ CÁCH LÀM CŨ (Tập Trung Chuyên Môn)</h3>
+                    <p style="color:#64748b; margin-bottom: 20px;">Bạn tạo ra khóa học/sản phẩm mà BẠN nghĩ là hay, mất vài tháng trời thu âm, sau đó mới đi tìm người mua. Kết quả: <strong>Tồn kho kỹ thuật số.</strong></p>
+                    <div class="concept-flow">
+                        <div class="flow-step">1. Đóng gói kiến thức của mình</div>
+                        <div class="flow-arrow">↓</div>
+                        <div class="flow-step">2. Tạo sản phẩm số (Mất vài tháng)</div>
+                        <div class="flow-arrow">↓</div>
+                        <div class="flow-step">3. Viết Sales Page & Setup Hệ thống</div>
+                        <div class="flow-arrow">↓</div>
+                        <div class="flow-step">4. Chạy Ads (Thất bại vì không ai cần)</div>
+                    </div>
+                </div>
+                
+                <div class="concept-card concept-new">
+                    <h3>🌟 CÁCH LÀM MỚI (Reverse Engineering)</h3>
+                    <p style="color:#3b3d4f; margin-bottom: 20px;">Dùng AI tìm chính xác nỗi đau thị trường. Bán lời hứa giải pháp trước. Khi có khách hàng trả tiền, mới gọi AI code sản phẩm. <strong>Đảm bảo 100% lợi nhuận!</strong></p>
+                    <div class="concept-flow">
+                        <div class="flow-step">1. AI quét nỗi đau thị trường ngách</div>
+                        <div class="flow-arrow">↓</div>
+                        <div class="flow-step">2. Viết Sales Page (Bán lời hứa giải pháp)</div>
+                        <div class="flow-arrow">↓</div>
+                        <div class="flow-step" style="background:var(--accent); color:white; border:none;">3. KHÁCH HÀNG TRẢ TIỀN MUA LỜI HỨA</div>
+                        <div class="flow-arrow">↓</div>
+                        <div class="flow-step">4. Gọi AI Agent lập trình sản phẩm (1 Ngày)</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SYLLABUS SECTION -->
+    <section class="syllabus">
+        <div class="container">
+            <h2 class="section-title">Nội Dung 4 Buổi Zoom Live Thực Chiến</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <span class="timeline-badge">Buổi 1</span>
+                    <h3>AI Nghiên Cứu Nỗi Đau & Thiết Kế Sales Page</h3>
+                    <ul>
+                        <li>Cách sử dụng AI (Gemini Web/Antigravity) quét các diễn đàn lớn để trích xuất 3 nỗi đau sâu kín nhất của khách hàng mục tiêu.</li>
+                        <li>Thiết lập cấu trúc Sales Page chuyển đổi cao (5 Module + 5 Bonus) và công thức định giá mỏ neo.</li>
+                    </ul>
+                </div>
+                <div class="timeline-item">
+                    <span class="timeline-badge">Buổi 2</span>
+                    <h3>Thực Hành Gọi AI Agent Lập Trình Web App</h3>
+                    <ul>
+                        <li>Cách ra lệnh (Prompting) để AI Agent tự động viết toàn bộ code ứng dụng Web App có giao diện 10 tab sidebar độc lập.</li>
+                        <li>Chạy thử nghiệm sản phẩm, lưu trữ dữ liệu offline qua LocalStorage.</li>
+                    </ul>
+                </div>
+                <div class="timeline-item">
+                    <span class="timeline-badge">Buổi 3</span>
+                    <h3>Database Supabase, Deploy Vercel & Thanh Toán No-code</h3>
+                    <ul>
+                        <li>Khởi tạo Database Supabase và lập trình màn hình khóa License Key bảo mật bản quyền.</li>
+                        <li>Deploy dự án trực tuyến hoàn toàn miễn phí trên Vercel qua GitHub.</li>
+                        <li>Tích hợp cổng VietQR động của Pancake POS và thiết lập kho thẻ tự động gửi key qua Email sau 2 phút thanh toán.</li>
+                    </ul>
+                </div>
+                <div class="timeline-item">
+                    <span class="timeline-badge">Buổi 4</span>
+                    <h3>Meta Ads Chuyên Sâu & AI Content Traffic</h3>
+                    <ul>
+                        <li>Cài đặt nền tảng doanh nghiệp BM, Fanpage, Pixel và thiết lập đo lường nâng cao qua Meta Conversion API.</li>
+                        <li>Ứng dụng ChatGPT, Gemini, Meta AI viết content và thiết kế Banner quảng cáo.</li>
+                        <li>Lên chiến dịch thực chiến và tạo tệp đối tượng tương tự (Lookalike Audience) để mở rộng quy mô.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VALUE STACK SECTION (GIFTS) -->
+    <section class="gifts">
+        <div class="container">
+            <h2 class="section-title">Nhận Ngay Trọn Bộ Quà Tặng Trị Giá 4.500.000đ Khi Đăng Ký</h2>
+            <div class="gift-grid">
+                <div class="gift-card">
+                    <img src="file:///C:/Users/Admin/.gemini/antigravity/brain/13c0518b-f914-4710-8715-93ad3091baa2/web_app_mockup_1782699078358.png" alt="Giao diện Web App" style="width:100%; border-radius:12px; margin-bottom:15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                    <h3>Gói Code Gốc 5 Web App Đỉnh Cao</h3>
+                    <p>Nhận trọn bộ mã nguồn hoàn chỉnh của 5 sản phẩm: MamiMind, Morning Mastery, An Tâm 5 Phút, FocusFlow, và CoupleConnect.</p>
+                    <span class="gift-value">Trị giá: 2.500.000đ</span>
+                </div>
+                <div class="gift-card">
+                    <span class="gift-icon">📘</span>
+                    <h3>Bộ Đôi Ebook Lead Magnet</h3>
+                    <p>Cuốn Ebook Case Study MamiMind và Workbook Thực Hành hướng dẫn chạy ads để mang về data lead cực rẻ.</p>
+                    <span class="gift-value">Trị giá: 1.000.000đ</span>
+                </div>
+                <div class="gift-card">
+                    <span class="gift-icon">📂</span>
+                    <h3>Database & Webhook Templates</h3>
+                    <p>File Excel chứa License Key, đoạn mã SQL import 1-click vào Supabase để tạo database trong 10 giây.</p>
+                    <span class="gift-value">Trị giá: 1.000.000đ</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOUNDING MEMBER INFO SECTION -->
+    <section class="founding-info">
+        <div class="container">
+            <div class="founding-box">
+                <h3>Tại Sao Có Mức Giá Ưu Đãi <span>490.000đ</span> Này?</h3>
+                <p>Nhiều người sẽ tự hỏi: <em>"Tại sao một khóa học dạy lập trình app bằng AI, cấu hình cổng thanh toán tự động và tặng kèm đến 5 bộ mã nguồn App chạy thật lại có giá rẻ dưới 500k như vậy?"</em></p>
+                <p>Câu trả lời rất đơn giản: Đây là **Chiến dịch Thành viên Sáng lập (Founding Member Cohort)**. Chúng tôi đang tìm kiếm 20 học viên đầu tiên dám hành động, sẵn sàng thực hành để tạo ra sản phẩm thực tế. Chúng tôi giảm giá đến 90% học phí không phải để bán rẻ kiến thức, mà để trao đổi lấy <strong>cam kết thực hành và phản hồi (Feedback) chân thực</strong> của bạn sau khóa học để làm truyền thông cho khóa tiếp theo.</p>
+                <p>Khi 20 suất này được đăng ký hết, mức học phí lớp Zoom sẽ quay trở lại giá gốc là <strong>1.970.000đ</strong>. Hãy nắm bắt cơ hội đồng hành sớm với chi phí tối thiểu!</p>
+                
+                <div class="founding-badge-grid">
+                    <div class="founding-badge-item">
+                        <div class="founding-badge-num">20</div>
+                        <div class="founding-badge-label">Suất Ưu Đãi Duy Nhất</div>
+                    </div>
+                    <div class="founding-badge-item">
+                        <div class="founding-badge-num">90%</div>
+                        <div class="founding-badge-label">Học Phí Được Tài Trợ</div>
+                    </div>
+                    <div class="founding-badge-item">
+                        <div class="founding-badge-num">01</div>
+                        <div class="founding-badge-label">Cam Kết Phản Hồi</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TWO CHOICES SECTION -->
+    <section class="two-choices">
+        <div class="container">
+            <h2>Bây Giờ, Bạn Có 2 Lựa Chọn</h2>
+            <p class="two-choices-desc">Bạn đã thấy toàn bộ bức tranh về cách AI có thể tự động hóa việc tạo sản phẩm số. Quyết định tiếp theo hoàn toàn phụ thuộc vào bạn:</p>
+            
+            <div class="choices-grid">
+                <div class="choice-card bad-choice">
+                    <span class="choice-num">Lựa chọn #1</span>
+                    <h3>Đóng trang web này lại và tự mò mẫm</h3>
+                    <p>Bạn tiếp tục làm theo cách cũ: Tự học code, tự học thiết kế, mất vài tháng trời làm ra một sản phẩm mà không biết thị trường có cần hay không. Tốn thời gian, tốn tiền chạy quảng cáo mù mờ và có thể bỏ cuộc vì quá mệt mỏi.</p>
+                </div>
+                <div class="choice-card good-choice">
+                    <span class="choice-num">Lựa chọn #2</span>
+                    <h3>Đầu tư 490k để đi theo lộ trình chắc thắng</h3>
+                    <p>Bạn tham gia cùng tôi. Đi theo công thức đã được chứng minh. Dùng AI làm vũ khí để tiết kiệm hàng trăm giờ làm việc. Trực tiếp sở hữu 5 bộ mã nguồn và thiết lập một "cỗ máy in tiền tự động" ngay trong tuần này.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRICING SECTION -->
+    <section class="pricing" id="register">
+        <div class="container">
+            <h2 class="section-title">Đăng Ký Chương Trình Trải Nghiệm Khởi Nghiệp</h2>
+            <div class="pricing-grid">
+                
+                <!-- GÓI ZOOM -->
+                <div class="price-card">
+                    <h3>Gói Lớp Học Zoom (Thực Hành Nhóm)</h3>
+                    <p class="desc">Học trực tiếp qua Zoom trong 4 buổi thực chiến. Thực hành trên lớp và nhận đầy đủ bộ quà tặng code mẫu.</p>
+                    <div class="price-value">
+                        <span class="market-price">Giá gốc: 4.990.000đ</span>
+                        <span class="offer-price promo">490.000đ</span>
+                    </div>
+                    <ul class="price-features">
+                        <li>Học 4 buổi Zoom thực hành trực tiếp</li>
+                        <li>Tặng trọn bộ 5 mã nguồn Web App gốc</li>
+                        <li>Bộ đôi Ebook Case Study & Workbook</li>
+                        <li>Tham gia nhóm hỗ trợ thực hành</li>
+                    </ul>
+                    <a href="https://pos.pancake.vn/checkout-nhanh/lop-zoom" class="price-btn">Đăng Ký Học Zoom</a>
+                </div>
+
+                <!-- GÓI COACH 1-1 -->
+                <div class="price-card featured">
+                    <span class="popular-tag">Đóng Đăng Ký Sớm</span>
+                    <h3>Gói Coaching 1-1 (Kèm Cặp Riêng)</h3>
+                    <p class="desc">Giảng viên trực tiếp kèm riêng 1-1 qua 4 buổi Zoom riêng tư. Đồng hành giải đáp và sửa bài 24/7 trong 30 ngày.</p>
+                    <div class="price-value">
+                        <span class="market-price">Giá gốc: 29.900.000đ</span>
+                        <span class="offer-price">14.900.000đ</span>
+                    </div>
+                    <ul class="price-features">
+                        <li>Kèm 1-1 riêng biệt qua 4 buổi Zoom</li>
+                        <li>Hỗ trợ sửa lỗi code, database 24/7 trong 30 ngày</li>
+                        <li>Tối ưu hóa ngách sản phẩm riêng của bạn</li>
+                        <li>Được kiểm tra và setup ads trực tiếp bởi Mentor</li>
+                    </ul>
+                    <a href="https://pos.pancake.vn/checkout-nhanh/coach-1-1" class="price-btn">Đăng Ký Coach 1-1</a>
+                </div>
+
+                <!-- GÓI DFY -->
+                <div class="price-card">
+                    <h3>Gói Dịch Vụ Done-For-You (Trọn Gói)</h3>
+                    <p class="desc">Chúng tôi làm thay bạn toàn bộ các công việc kỹ thuật từ A-Z. Bàn giao sản phẩm số hoàn chỉnh đã gắn tên miền riêng.</p>
+                    <div class="price-value">
+                        <span class="market-price">Giá gốc: 19.900.000đ</span>
+                        <span class="offer-price">9.900.000đ</span>
+                    </div>
+                    <ul class="price-features">
+                        <li>Lập trình & tùy biến app theo ngách của bạn</li>
+                        <li>Cấu hình Supabase & Deploy Vercel</li>
+                        <li>Tích hợp VietQR Pancake POS tự động giao key</li>
+                        <li>Bàn giao sản phẩm số chạy mượt 100%</li>
+                    </ul>
+                    <a href="https://pos.pancake.vn/checkout-nhanh/goi-dfy" class="price-btn">Đăng Ký Done-For-You</a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- PURCHASE FLOW SECTION -->
+    <section class="purchase-flow">
+        <div class="container">
+            <h2 class="section-title" style="margin-bottom:30px; font-size:28px;">Sau khi bấm Đăng ký, điều gì sẽ xảy ra?</h2>
+            <div class="flow-container">
+                <div class="flow-step-box">
+                    <div class="flow-step-icon">💳</div>
+                    <h4>1. Thanh Toán VietQR</h4>
+                    <p style="font-size:14px; color:#5c5e6e;">Hệ thống tạo mã QR tự động</p>
+                </div>
+                <div class="flow-arrow" style="font-size:20px; color:#cbd5e1;">➔</div>
+                <div class="flow-step-box">
+                    <div class="flow-step-icon">📩</div>
+                    <h4>2. Nhận Link Lớp Học</h4>
+                    <p style="font-size:14px; color:#5c5e6e;">Hệ thống tự động gửi sau 2 phút</p>
+                </div>
+                <div class="flow-arrow" style="font-size:20px; color:#cbd5e1;">➔</div>
+                <div class="flow-step-box">
+                    <div class="flow-step-icon">💬</div>
+                    <h4>3. Tham Gia Nhóm Hỗ Trợ</h4>
+                    <p style="font-size:14px; color:#5c5e6e;">Bấm link Zalo đính kèm email</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GUARANTEE SECTION -->
+    <section class="guarantee">
+        <div class="container">
+            <div class="guarantee-card">
+                <span class="guarantee-icon">🛡️</span>
+                <h3>Cam Kết Hoàn Tiền 100% Trong 7 Ngày Không Rủi Ro</h3>
+                <p>Chúng tôi cam kết hỗ trợ bạn sửa lỗi cho đến khi Web App và Sales Page của bạn chính thức chạy trực tuyến trên Vercel. Nếu sau buổi học đầu tiên bạn cảm thấy phương pháp dạy không phù hợp, chúng tôi hoàn lại 100% học phí mà không hỏi thêm bất kỳ câu nào. Sự an tâm của bạn là ưu tiên hàng đầu của chúng tôi.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div style="max-width: 800px; margin: 0 auto; text-align: center; color: #64748b; font-size: 13px; line-height: 1.6; margin-bottom: 20px;">
+                <strong>TUYÊN BỐ MIỄN TRỪ TRÁCH NHIỆM (DISCLAIMER):</strong><br>
+                Đây không phải là khóa học "làm giàu nhanh". Các con số doanh thu hoặc thu nhập thụ động được đề cập trên trang web này là kết quả từ các case study cụ thể và không mang tính cam kết hay đảm bảo rằng bạn sẽ đạt được kết quả tương tự. Khởi nghiệp với sản phẩm số đòi hỏi sự nỗ lực, kiên trì học hỏi và thực hành liên tục. Kết quả cuối cùng hoàn toàn phụ thuộc vào năng lực, thời gian đầu tư và sự quyết tâm của chính bạn. Trang web này không thuộc sở hữu và không được bảo trợ bởi Facebook, Meta hay TikTok.
+            </div>
+            <p>© 2026 MamiMind AI (Digital Asset Blueprint). Tất cả quyền được bảo lưu. | <a href="#" style="color:#94a3b8; text-decoration:underline;">Chính Sách Bảo Mật</a> | <a href="#" style="color:#94a3b8; text-decoration:underline;">Điều Khoản Dịch Vụ</a></p>
+        </div>
+    </footer>
+
+    <!-- SOCIAL PROOF POPUP -->
+    <div class="social-proof" id="social-proof">
+        <div class="sp-icon">🔥</div>
+        <div class="sp-text">
+            <p><strong id="sp-name">Nguyễn Thị A</strong> vừa đăng ký Thành viên sáng lập</p>
+            <div class="sp-time">Vài giây trước</div>
+        </div>
+    </div>
+
+    <!-- EXIT INTENT POPUP -->
+    <div class="exit-modal-overlay" id="exitModal">
+        <div class="exit-modal">
+            <button class="close-modal" id="closeModal">&times;</button>
+            <h3>Khoan đã! Đừng vội rời đi!</h3>
+            <p>Tôi biết bạn vẫn còn chút lăn tăn. Nếu bạn đăng ký ngay bây giờ, tôi sẽ <strong>TẶNG THÊM 1 buổi Code Review 1-1 miễn phí</strong> dành riêng cho bạn để đảm bảo dự án chạy mượt 100%!</p>
+            <a href="#register" class="btn btn-primary" style="width:100%; display:inline-block;" id="btnClaimExit">Nhận Đặc Quyền Này Ngay</a>
+        </div>
+    </div>
+
+    <!-- CRO JAVASCRIPT -->
+    <script>
+        // 1. Social Proof Logic
+        const names = ['Thu Trà', 'Mai Anh', 'Nguyễn Quỳnh', 'Hương Lan', 'Trần Thảo', 'Lê Nhung', 'Đỗ Ngọc', 'Hoàng Vân'];
+        const socialProof = document.getElementById('social-proof');
+        const spName = document.getElementById('sp-name');
+
+        function showSocialProof() {
+            const randomName = names[Math.floor(Math.random() * names.length)];
+            spName.innerText = randomName;
+            socialProof.classList.add('show');
+            setTimeout(() => {
+                socialProof.classList.remove('show');
+            }, 4000);
+        }
+        setInterval(showSocialProof, 12000);
+
+        // 2. Countdown Timer Logic (15 minutes)
+        function startTimer(duration, display) {
+            let timer = duration, minutes, seconds;
+            setInterval(function () {
+                minutes = parseInt(timer / 60, 10);
+                seconds = parseInt(timer % 60, 10);
+                minutes = minutes < 10 ? "0" + minutes : minutes;
+                seconds = seconds < 10 ? "0" + seconds : seconds;
+                display.textContent = minutes + ":" + seconds;
+                if (--timer < 0) {
+                    timer = 0;
+                }
+            }, 1000);
+        }
+        window.onload = function () {
+            let timeInMinutes = 60 * 15;
+            let display = document.querySelector('#timer');
+            if (display) startTimer(timeInMinutes, display);
+        };
+
+        // 3. Exit Intent Popup Logic
+        const exitModal = document.getElementById('exitModal');
+        const closeModal = document.getElementById('closeModal');
+        const btnClaimExit = document.getElementById('btnClaimExit');
+        let exitIntentTriggered = false;
+
+        document.addEventListener('mouseleave', function(e) {
+            if (e.clientY < 50 && !exitIntentTriggered) {
+                exitModal.classList.add('show');
+                exitIntentTriggered = true;
+            }
+        });
+
+        function hideModal() {
+            exitModal.classList.remove('show');
+        }
+
+        closeModal.addEventListener('click', hideModal);
+        btnClaimExit.addEventListener('click', hideModal);
+        exitModal.addEventListener('click', function(e) {
+            if (e.target === exitModal) {
+                hideModal();
+            }
+        });
+    </script>
+</body>
+</html>
